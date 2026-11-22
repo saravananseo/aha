@@ -2463,37 +2463,64 @@ function renderPortfolio() {
   renderHexGrid(portData, total);
 
   // Pie chart
-  drawPortChart(portData, total);
+  drawPortChart(portData, total, prevData, prevMonths.length ? prevMonths[0] : null);
   // Balance trend
   drawBalChart(available);
 }
 
-function drawPortChart(portData, total) {
-  const labels=[], vals=[], pcts=[];
-  ASSET_KEYS.forEach((k,i) => {
-    const v = portData[k]||0;
-    if(v>0){ labels.push(ASSET_LABELS[i]); vals.push(v); pcts.push(total>0?(v/total*100):0); }
-  });
-
+function drawPortChart(portData, total, prevData, prevMonthIdx) {
   const wrap = document.getElementById('port-bar-chart');
   wrap.innerHTML = '';
-  if (!vals.length) { wrap.innerHTML='<div class="empty">No data. Tap Edit.</div>'; return; }
 
-  // Build colour ramp — vivid multi-colour palette
   const BCOLS = ['#0d7f6e','#1a6fc4','#d4600a','#6332b8','#0a8a5e','#d93025','#0077b6','#b45309','#be185d','#059669'];
+  const hasPrev = !!prevData;
 
-  // Sort descending by value for better visual
-  const sorted = labels.map((l,i)=>({l,v:vals[i],p:pcts[i],c:BCOLS[i%BCOLS.length]}))
-                        .sort((a,b)=>b.v-a.v);
+  // Month with no data at all: keep the original empty state
+  if (!(total > 0)) { wrap.innerHTML = '<div class="empty">No data. Tap Edit.</div>'; return; }
+
+  // Build one row per asset. Keep assets that are zero now but had a value last
+  // month so a full exit (-100%) is visible instead of silently disappearing.
+  const rows = [];
+  ASSET_KEYS.forEach((k,i) => {
+    const cur  = portData[k] || 0;
+    const prev = hasPrev ? (prevData[k] || 0) : 0;
+    if (cur <= 0 && prev <= 0) return;
+    let change = null;            // null = no comparison available
+    if (hasPrev) {
+      if (prev > 0)      change = (cur - prev) / prev * 100;
+      else if (cur > 0)  change = 'new';   // had nothing last month
+    }
+    rows.push({
+      l: ASSET_LABELS[i], v: cur, c: BCOLS[i % BCOLS.length],
+      p: total > 0 ? cur / total * 100 : 0,
+      change
+    });
+  });
+
+  if (!rows.length) { wrap.innerHTML = '<div class="empty">No data. Tap Edit.</div>'; return; }
+  rows.sort((a,b) => b.v - a.v);
+
+  const badge = (ch) => {
+    if (ch === null) return '';
+    if (ch === 'new') return '<div style="font-size:9px;font-weight:700;color:var(--blue);margin-top:1px;">NEW</div>';
+    const r = Math.round(ch * 10) / 10;
+    if (r === 0) return '<div style="font-size:9px;font-weight:600;color:var(--muted);margin-top:1px;">— 0.0%</div>';
+    const up = r > 0;
+    return `<div style="font-size:9px;font-weight:700;color:${up ? 'var(--green)' : 'var(--red)'};margin-top:1px;">${up ? '▲' : '▼'} ${Math.abs(r).toFixed(1)}%</div>`;
+  };
 
   let html = '';
-  sorted.forEach(item => {
-    html += `<div class="pr-row" style="margin-bottom:10px;">
+  if (hasPrev && prevMonthIdx !== null) {
+    html += `<div style="font-size:10px;color:var(--muted);margin-bottom:10px;">Change vs ${MONTHS[prevMonthIdx]}</div>`;
+  }
+  rows.forEach(item => {
+    const gone = item.v <= 0;
+    html += `<div class="pr-row" style="margin-bottom:10px;${gone ? 'opacity:.6;' : ''}">
       <div class="pr-l" style="min-width:90px;font-size:11px;color:var(--text);">${item.l}</div>
       <div class="pr-bar" style="height:7px;">
         <div style="height:100%;border-radius:4px;width:${item.p.toFixed(1)}%;background:${item.c};transition:width .6s ease;"></div>
       </div>
-      <div style="min-width:64px;text-align:right;font-size:11px;color:var(--dim);">${item.p.toFixed(1)}% <span style="color:var(--text);font-weight:500;">${fmtK(item.v)}</span></div>
+      <div style="min-width:74px;text-align:right;font-size:11px;color:var(--dim);">${item.p.toFixed(1)}% <span style="color:var(--text);font-weight:500;">${fmtK(item.v)}</span>${badge(item.change)}</div>
     </div>`;
   });
   wrap.innerHTML = html;
