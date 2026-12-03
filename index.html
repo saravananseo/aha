@@ -640,6 +640,97 @@ tr:hover td{background:var(--gold-dim);}
 .uhist-badge{font-size:10px;padding:2px 8px;border-radius:20px;}
 
 /* ── Asset petal chart uses inline SVG styles ── */
+
+/* ═══════════════════════════════════════════════════
+   INVESTMENT SWITCHER (rotating card carousel)
+   ═══════════════════════════════════════════════════ */
+.inv-switch{position:relative;margin:2px 0 14px;padding:12px 0 8px;border-radius:18px;overflow:hidden;
+  background:radial-gradient(120% 95% at 50% 0%,#221d10 0%,#0c0c0e 55%,#050506 100%);
+  border:1px solid rgba(255,255,255,.07);box-shadow:0 10px 28px rgba(0,0,0,.32);}
+.inv-switch::before{content:'';position:absolute;left:50%;top:-45%;width:78%;height:85%;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(245,197,66,.20),transparent);pointer-events:none;}
+.inv-stage{position:relative;height:176px;max-width:470px;margin:0 auto;touch-action:pan-y;
+  user-select:none;-webkit-user-select:none;}
+.inv-card{position:absolute;top:50%;left:50%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:9px 3px 8px;border-radius:14px;cursor:pointer;color:var(--card-fg,#fff);font-family:'DM Sans',sans-serif;
+  background:var(--card-bg);border:1px solid var(--card-accent);border-color:color-mix(in srgb,var(--card-accent) 38%,transparent);
+  -webkit-tap-highlight-color:transparent;overflow:hidden;
+  transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),
+    transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s ease,filter .35s ease,box-shadow .35s ease;}
+.inv-card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%);}
+.inv-card .ic-label{font-weight:600;letter-spacing:.3px;line-height:1.1;transition:font-size .45s;}
+.inv-card .ic-art{display:block;width:72%;aspect-ratio:1/1;transition:width .45s;}
+.inv-card[data-pos="0"] .ic-art{width:80%;}
+.inv-card .ic-art svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));}
+.inv-card .ic-val{font-weight:600;line-height:1;opacity:.92;white-space:nowrap;transition:font-size .45s;}
+
+.inv-card[data-pos="0"]{left:50%;width:29%;height:156px;transform:translate(-50%,-50%);z-index:5;
+  box-shadow:0 0 0 1.5px var(--card-accent),0 0 26px var(--card-glow),0 14px 26px rgba(0,0,0,.5);}
+.inv-card[data-pos="0"] .ic-label{font-size:13px;}
+.inv-card[data-pos="0"] .ic-val{font-size:11px;}
+.inv-card[data-pos="1"]{left:73.5%;width:22%;height:128px;transform:translate(-50%,-50%) perspective(520px) rotateY(20deg);z-index:3;filter:brightness(.72);}
+.inv-card[data-pos="-1"]{left:26.5%;width:22%;height:128px;transform:translate(-50%,-50%) perspective(520px) rotateY(-20deg);z-index:3;filter:brightness(.72);}
+.inv-card[data-pos="2"]{left:91.5%;width:17.5%;height:104px;transform:translate(-50%,-50%) perspective(520px) rotateY(28deg);z-index:2;filter:brightness(.55);}
+.inv-card[data-pos="-2"]{left:8.5%;width:17.5%;height:104px;transform:translate(-50%,-50%) perspective(520px) rotateY(-28deg);z-index:2;filter:brightness(.55);}
+.inv-card[data-pos="1"] .ic-label,.inv-card[data-pos="-1"] .ic-label{font-size:10.5px;}
+.inv-card[data-pos="1"] .ic-val,.inv-card[data-pos="-1"] .ic-val{font-size:8.5px;}
+.inv-card[data-pos="2"] .ic-label,.inv-card[data-pos="-2"] .ic-label{font-size:9px;}
+.inv-card[data-pos="2"] .ic-val,.inv-card[data-pos="-2"] .ic-val{font-size:7.5px;}
+
+.inv-dots{display:flex;justify-content:center;gap:7px;margin-top:2px;padding-bottom:2px;}
+.inv-dot{width:6px;height:6px;border-radius:3px;border:none;padding:0;background:rgba(255,255,255,.22);cursor:pointer;
+  transition:width .3s,background .3s;}
+.inv-dot.on{width:20px;background:var(--gold);}
+
+.inv-panel{display:none;}
+.inv-panel.active{display:block;animation:invFade .32s ease;}
+@keyframes invFade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion:reduce){
+  .inv-card,.inv-card .ic-label,.inv-card .ic-val,.inv-card .ic-art,.inv-dot{transition:none;}
+  .inv-panel.active{animation:none;}
+}
+
+/* ═══════════════════════════════════════════════════
+   GOLD PANEL
+   ═══════════════════════════════════════════════════ */
+.g-rate{background:var(--bg3);border:1px solid var(--gold-b);border-radius:12px;padding:10px 12px 9px;margin-bottom:10px;}
+.g-rate-top{display:flex;align-items:center;gap:7px;margin-bottom:8px;}
+.g-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex-shrink:0;}
+.g-dot.live{background:var(--green);box-shadow:0 0 0 3px rgba(82,183,136,.2);}
+.g-dot.warn{background:var(--org);box-shadow:0 0 0 3px rgba(244,162,97,.2);}
+.g-dot.off{background:var(--red);box-shadow:0 0 0 3px rgba(224,85,85,.18);}
+.g-dot.fixed{background:var(--blue);box-shadow:0 0 0 3px rgba(91,155,213,.2);}
+.g-status{font-size:11px;font-weight:600;color:var(--text);}
+.g-time{font-size:10px;color:var(--dim);}
+.g-rate-vals{display:flex;gap:22px;align-items:flex-end;}
+.g-rate-vals .gl{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.8px;margin-bottom:1px;}
+.g-rate-vals .gv{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--gold);line-height:1.1;}
+.g-rate-note{font-size:9.5px;color:var(--muted);margin-top:6px;line-height:1.4;}
+.g-refresh.spin svg,.g-refresh.spin{animation:gspin .9s linear infinite;}
+@keyframes gspin{to{transform:rotate(360deg);}}
+
+.g-card{padding:12px 12px 10px;}
+.g-top{display:flex;align-items:center;gap:8px;margin-bottom:3px;}
+.g-carat{font-size:10px;font-weight:700;letter-spacing:.4px;padding:2px 7px;border-radius:20px;}
+.g-carat.c24{background:rgba(245,197,66,.16);color:#c99a0e;}
+.g-carat.c22{background:rgba(245,140,60,.16);color:#d9731a;}
+.g-carat.co{background:var(--bg5);color:var(--dim);}
+.g-grams{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--text);line-height:1;}
+.g-val{text-align:right;}
+.g-val .la{font-size:19px;}
+.g-ret{font-size:11px;font-weight:600;margin-top:2px;white-space:nowrap;}
+.g-ret.up{color:var(--green);} .g-ret.dn{color:var(--red);} .g-ret.na{color:var(--muted);}
+.g-foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;gap:8px;}
+.g-foot .ltags{margin:0;}
+
+/* Land / Stock panels (portfolio-backed) */
+.pa-bars{display:flex;align-items:flex-end;gap:5px;height:92px;}
+.pa-bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;}
+.pa-bar{width:100%;border-radius:4px 4px 0 0;min-height:0;transition:height .5s ease;}
+.pa-lbls{display:flex;gap:5px;margin-top:5px;}
+.pa-lbls div{flex:1;text-align:center;font-size:8.5px;color:var(--muted);}
+.pa-lbls div.now{color:var(--text);font-weight:700;}
 </style>
 </head>
 <body>
@@ -781,6 +872,13 @@ tr:hover td{background:var(--gold-dim);}
 
     <!-- ═══ INVEST ═══ -->
     <div class="tab" id="tab-invest">
+      <!-- Investment switcher -->
+      <div class="inv-switch" id="inv-switch">
+        <div class="inv-stage" id="inv-stage" role="tablist" aria-label="Investments"></div>
+        <div class="inv-dots" id="inv-dots"></div>
+      </div>
+
+      <div class="inv-panel" id="inv-panel-fd">
       <div class="sec">Fixed Deposits</div>
       <div id="fd-kpis"></div>
       <div class="card" style="padding:0;overflow:hidden;">
@@ -791,7 +889,19 @@ tr:hover td{background:var(--gold-dim);}
         </table></div>
       </div>
       <button class="btn btn-gold" style="margin-bottom:16px;" onclick="openModal('fdModal')">+ Add Fixed Deposit</button>
+      </div><!-- /inv-panel-fd -->
 
+      <div class="inv-panel" id="inv-panel-gold">
+        <div class="sec">Gold Investments</div>
+        <div id="gold-rate"></div>
+        <div id="gold-kpis"></div>
+        <div id="gold-list"></div>
+        <button class="btn btn-gold" style="margin-bottom:12px;" onclick="openAddGold()">+ Add Gold</button>
+      </div>
+
+      <div class="inv-panel" id="inv-panel-land"><div id="land-body"></div></div>
+
+      <div class="inv-panel" id="inv-panel-goldloan">
       <div class="sec">Gold Loans</div>
       <div id="gl-kpis"></div>
       <div style="position:relative;margin-bottom:10px;">
@@ -807,6 +917,9 @@ tr:hover td{background:var(--gold-dim);}
       </div>
       <div id="gold-loans"></div>
       <button class="btn btn-gold" style="margin-bottom:12px;" onclick="openAddGL()">+ Add Gold Loan</button>
+      </div><!-- /inv-panel-goldloan -->
+
+      <div class="inv-panel" id="inv-panel-stock"><div id="stock-body"></div></div>
     </div>
 
     <!-- ═══ UPLOAD ═══ -->
@@ -837,6 +950,11 @@ tr:hover td{background:var(--gold-dim);}
             <div class="utype-label">Gold Loans</div>
             <div class="utype-desc">Loan ledger with status</div>
           </div>
+          <div class="utype-card" id="ut-gold" onclick="selectUploadType('gold')">
+            <div class="utype-icon">🥇</div>
+            <div class="utype-label">Gold Investments</div>
+            <div class="utype-desc">Grams, carat &amp; cost</div>
+          </div>
         </div>
       </div>
 
@@ -847,7 +965,7 @@ tr:hover td{background:var(--gold-dim);}
           <label>Year (data will be saved into this year)</label>
           <input type="number" id="ul-year" placeholder="2025" min="2000" max="2099" style="max-width:140px;">
         </div>
-        <div style="font-size:10px;color:var(--muted);margin-top:7px;">FD &amp; Gold Loans are global across years. Year applies to Daily &amp; Portfolio only.</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:7px;">FD, Gold Loans &amp; Gold are global across years. Year applies to Daily &amp; Portfolio only.</div>
       </div>
 
       <!-- Step 3: File drop -->
@@ -982,6 +1100,43 @@ tr:hover td{background:var(--gold-dim);}
   <button class="btn btn-ghost" onclick="closeModal('fdModal')">Cancel</button>
 </div></div>
 
+<!-- ── Add / Edit Gold ── -->
+<div class="overlay" id="goldModal">
+<div class="modal">
+  <div class="modal-head"><div class="modal-title" id="goldModal-title">Add Gold</div><button class="close-btn" onclick="closeModal('goldModal')">✕</button></div>
+  <input type="hidden" id="gold-edit-id">
+  <div class="fg">
+    <div class="frow"><label>Purchase Date</label><input type="date" id="gold-date"></div>
+    <div class="frow"><label>Carat</label>
+      <select id="gold-carat" onchange="updateGoldPreview()">
+        <option value="24">24K</option><option value="22">22K</option><option value="21">21K</option><option value="18">18K</option><option value="14">14K</option>
+      </select></div>
+  </div>
+  <div class="fg">
+    <div class="frow"><label>Weight (grams)</label><input type="number" id="gold-grams" step="0.001" inputmode="decimal" placeholder="e.g. 10.5" oninput="goldSync('grams')"></div>
+    <div class="frow"><label>Price / gram (₹)</label><input type="number" id="gold-ppg" step="0.01" inputmode="decimal" placeholder="e.g. 6210" oninput="goldSync('ppg')"></div>
+  </div>
+  <div class="frow"><label>Total Invested (₹)</label><input type="number" id="gold-invested" step="0.01" inputmode="decimal" placeholder="e.g. 65205" oninput="goldSync('amt')"></div>
+  <div class="frow"><label>Note / Type (optional)</label><input type="text" id="gold-note" placeholder="e.g. Digital, Coins, Jewellery"></div>
+  <div id="gold-preview" style="display:none;font-size:11px;color:var(--dim);background:var(--bg3);border:1px solid var(--gold-b);border-radius:10px;padding:9px 12px;margin-bottom:12px;"></div>
+  <button class="btn btn-gold" id="gold-save-btn" onclick="saveGold()">Add Gold</button>
+  <button class="btn btn-ghost" onclick="closeModal('goldModal')">Cancel</button>
+</div></div>
+
+<!-- ── Gold rate settings ── -->
+<div class="overlay" id="goldRateModal">
+<div class="modal">
+  <div class="modal-head"><div class="modal-title">Gold Rate Settings</div><button class="close-btn" onclick="closeModal('goldRateModal')">✕</button></div>
+  <div id="gr-info" style="font-size:11px;color:var(--dim);line-height:1.5;margin-bottom:14px;"></div>
+  <div class="frow"><label>Premium over live spot (%)</label><input type="number" id="gr-prem" step="0.1" inputmode="decimal" placeholder="0"></div>
+  <div class="frow"><label>Calibrate from today's local 24K rate (₹/g)</label>
+    <div style="display:flex;gap:8px;"><input type="number" id="gr-local" inputmode="decimal" placeholder="e.g. 13500" style="flex:1;"><button class="btn-sm" type="button" onclick="calibrateGoldPremium()">Apply</button></div>
+    <div style="font-size:9.5px;color:var(--muted);margin-top:5px;">Works out the premium so your values follow live moves but match your jeweller's rate.</div></div>
+  <div class="frow"><label>Fixed 24K rate (₹/g) — overrides live</label><input type="number" id="gr-manual" inputmode="decimal" placeholder="Leave blank to use live rate"></div>
+  <button class="btn btn-gold" onclick="saveGoldRateSettings()">Save</button>
+  <button class="btn btn-ghost" onclick="resetGoldRateSettings()">Reset to live spot rate</button>
+</div></div>
+
 <!-- ── Close FD ── -->
 <div class="overlay" id="closeFDModal">
 <div class="modal">
@@ -1082,7 +1237,7 @@ let monthlyMonth = new Date().getMonth();
 let portMonth    = new Date().getMonth();
 
 // Live data cache (refreshed per year)
-let D = { daily:{}, portfolio:{}, fd:[], gl:[] };
+let D = { daily:{}, portfolio:{}, fd:[], gl:[], gold:[] };
 let unsubs = [];  // Firestore listeners
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -1476,7 +1631,7 @@ function changeYear(d) {
   document.getElementById('hdr-year').textContent = currentYear;
   unsubs.forEach(u => u());
   unsubs = [];
-  D = { daily:{}, portfolio:{}, fd:[], gl:[] };
+  D = { daily:{}, portfolio:{}, fd:[], gl:[], gold:[] };
   subscribeAll();
 }
 
@@ -1498,6 +1653,7 @@ function subscribeAll() {
     snap.forEach(doc => { D.portfolio[doc.id] = { id: doc.id, ...doc.data() }; }); // doc.id = "m0"–"m11"
     renderPortfolio();
     renderDashboard();
+    renderInvestExtras();   // Land & Stock panels read from portfolio
   }));
 
   // Fixed Deposits (global — not year-scoped)
@@ -1510,6 +1666,12 @@ function subscribeAll() {
   unsubs.push(globalCol('gl').orderBy('date').onSnapshot(snap => {
     D.gl = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     renderInvest();
+  }));
+
+  // Gold investments (global). No orderBy: Firestore would silently drop holdings that have no date.
+  unsubs.push(globalCol('gold').onSnapshot(snap => {
+    D.gold = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderInvestExtras();
   }));
 }
 
@@ -1540,14 +1702,20 @@ function switchTab(id, btn) {
   if (id === 'daily')     renderDailyTab();
   if (id === 'monthly')   renderMonthlyTab();
   if (id === 'portfolio') renderPortfolio();
-  if (id === 'invest')    renderInvest();
+  if (id === 'invest')  { renderInvest(); onInvestTabShown(); }
   if (id === 'upload')    initUploadTab();
 }
 
 function fabClick() {
   if (activeTab === 'daily') openDailyModal();
   else if (activeTab === 'portfolio') openPortModal();
-  else if (activeTab === 'invest') openModal('fdModal');
+  else if (activeTab === 'invest') {
+    // "+" adds to whichever investment is selected in the switcher
+    if (invActive === 'gold') openAddGold();
+    else if (invActive === 'goldloan') openAddGL();
+    else if (invActive === 'land' || invActive === 'stock') openPortfolioFromInvest();
+    else openModal('fdModal');
+  }
 }
 
 // ════════════════════════════════════════════════════
@@ -2463,37 +2631,64 @@ function renderPortfolio() {
   renderHexGrid(portData, total);
 
   // Pie chart
-  drawPortChart(portData, total);
+  drawPortChart(portData, total, prevData, prevMonths.length ? prevMonths[0] : null);
   // Balance trend
   drawBalChart(available);
 }
 
-function drawPortChart(portData, total) {
-  const labels=[], vals=[], pcts=[];
-  ASSET_KEYS.forEach((k,i) => {
-    const v = portData[k]||0;
-    if(v>0){ labels.push(ASSET_LABELS[i]); vals.push(v); pcts.push(total>0?(v/total*100):0); }
-  });
-
+function drawPortChart(portData, total, prevData, prevMonthIdx) {
   const wrap = document.getElementById('port-bar-chart');
   wrap.innerHTML = '';
-  if (!vals.length) { wrap.innerHTML='<div class="empty">No data. Tap Edit.</div>'; return; }
 
-  // Build colour ramp — vivid multi-colour palette
   const BCOLS = ['#0d7f6e','#1a6fc4','#d4600a','#6332b8','#0a8a5e','#d93025','#0077b6','#b45309','#be185d','#059669'];
+  const hasPrev = !!prevData;
 
-  // Sort descending by value for better visual
-  const sorted = labels.map((l,i)=>({l,v:vals[i],p:pcts[i],c:BCOLS[i%BCOLS.length]}))
-                        .sort((a,b)=>b.v-a.v);
+  // Month with no data at all: keep the original empty state
+  if (!(total > 0)) { wrap.innerHTML = '<div class="empty">No data. Tap Edit.</div>'; return; }
+
+  // Build one row per asset. Keep assets that are zero now but had a value last
+  // month so a full exit (-100%) is visible instead of silently disappearing.
+  const rows = [];
+  ASSET_KEYS.forEach((k,i) => {
+    const cur  = portData[k] || 0;
+    const prev = hasPrev ? (prevData[k] || 0) : 0;
+    if (cur <= 0 && prev <= 0) return;
+    let change = null;            // null = no comparison available
+    if (hasPrev) {
+      if (prev > 0)      change = (cur - prev) / prev * 100;
+      else if (cur > 0)  change = 'new';   // had nothing last month
+    }
+    rows.push({
+      l: ASSET_LABELS[i], v: cur, c: BCOLS[i % BCOLS.length],
+      p: total > 0 ? cur / total * 100 : 0,
+      change
+    });
+  });
+
+  if (!rows.length) { wrap.innerHTML = '<div class="empty">No data. Tap Edit.</div>'; return; }
+  rows.sort((a,b) => b.v - a.v);
+
+  const badge = (ch) => {
+    if (ch === null) return '';
+    if (ch === 'new') return '<div style="font-size:9px;font-weight:700;color:var(--blue);margin-top:1px;">NEW</div>';
+    const r = Math.round(ch * 10) / 10;
+    if (r === 0) return '<div style="font-size:9px;font-weight:600;color:var(--muted);margin-top:1px;">— 0.0%</div>';
+    const up = r > 0;
+    return `<div style="font-size:9px;font-weight:700;color:${up ? 'var(--green)' : 'var(--red)'};margin-top:1px;">${up ? '▲' : '▼'} ${Math.abs(r).toFixed(1)}%</div>`;
+  };
 
   let html = '';
-  sorted.forEach(item => {
-    html += `<div class="pr-row" style="margin-bottom:10px;">
+  if (hasPrev && prevMonthIdx !== null) {
+    html += `<div style="font-size:10px;color:var(--muted);margin-bottom:10px;">Change vs ${MONTHS[prevMonthIdx]}</div>`;
+  }
+  rows.forEach(item => {
+    const gone = item.v <= 0;
+    html += `<div class="pr-row" style="margin-bottom:10px;${gone ? 'opacity:.6;' : ''}">
       <div class="pr-l" style="min-width:90px;font-size:11px;color:var(--text);">${item.l}</div>
       <div class="pr-bar" style="height:7px;">
         <div style="height:100%;border-radius:4px;width:${item.p.toFixed(1)}%;background:${item.c};transition:width .6s ease;"></div>
       </div>
-      <div style="min-width:64px;text-align:right;font-size:11px;color:var(--dim);">${item.p.toFixed(1)}% <span style="color:var(--text);font-weight:500;">${fmtK(item.v)}</span></div>
+      <div style="min-width:74px;text-align:right;font-size:11px;color:var(--dim);">${item.p.toFixed(1)}% <span style="color:var(--text);font-weight:500;">${fmtK(item.v)}</span>${badge(item.change)}</div>
     </div>`;
   });
   wrap.innerHTML = html;
@@ -2768,6 +2963,561 @@ async function deleteFD(id) {
   toast('FD deleted');
 }
 
+// ════════════════════════════════════════════════════
+// INVESTMENTS — switcher, Gold (live rate), Land & Stock
+// ════════════════════════════════════════════════════
+const INV_KEY        = 'aha_inv_active';
+const GOLD_CFG_KEY   = 'aha_gold_cfg';     // { premium:%, manual:₹/g|null }
+const GOLD_CACHE_KEY = 'aha_gold_cache';   // last good spot { spot24, asOf, fetchedAt }
+// xaus.com: free, keyless, CORS-open. unit=gram & currency=INR → xau.price is ₹ per gram of 24K
+const GOLD_API        = 'https://xaus.com/api/v1/spot?currency=INR&unit=gram&compact=1';
+const GOLD_MIN_GAP_MS = 60 * 1000;         // provider fair-use: cache ≥ 60s
+const GOLD_AUTO_MS    = 5 * 60 * 1000;     // auto refresh while the Gold panel is open
+
+const INV_TABS = [
+  { key:'fd',       label:'FD',        accent:'#4da3ff', glow:'rgba(77,163,255,.50)',  fg:'#ffffff',
+    bg:'linear-gradient(160deg,#10305f 0%,#09152d 100%)' },
+  { key:'gold',     label:'Gold',      accent:'#f5c542', glow:'rgba(245,197,66,.60)',  fg:'#2b1b00',
+    bg:'linear-gradient(160deg,#f9df8a 0%,#e0aa30 48%,#b27a1c 100%)' },
+  { key:'land',     label:'Land',      accent:'#3ddc97', glow:'rgba(61,220,151,.45)',  fg:'#ffffff',
+    bg:'linear-gradient(160deg,#0f4a38 0%,#06241b 100%)' },
+  { key:'goldloan', label:'Gold Loan', accent:'#ff9d4d', glow:'rgba(255,157,77,.50)',  fg:'#ffffff',
+    bg:'linear-gradient(160deg,#6a3510 0%,#2b1407 100%)' },
+  { key:'stock',    label:'Stock',     accent:'#b39bff', glow:'rgba(179,155,255,.50)', fg:'#ffffff',
+    bg:'linear-gradient(160deg,#35217a 0%,#140d33 100%)' }
+];
+
+const INV_ICONS = {
+  fd: `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="icFd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9dcff"/><stop offset="1" stop-color="#4da3ff"/></linearGradient></defs>
+    <path d="M32 7 L57 21 H7 Z" fill="url(#icFd)"/>
+    <rect x="12" y="25" width="7" height="21" rx="1.5" fill="url(#icFd)"/><rect x="23" y="25" width="7" height="21" rx="1.5" fill="url(#icFd)"/>
+    <rect x="34" y="25" width="7" height="21" rx="1.5" fill="url(#icFd)"/><rect x="45" y="25" width="7" height="21" rx="1.5" fill="url(#icFd)"/>
+    <rect x="8" y="48" width="48" height="5" rx="2" fill="url(#icFd)"/><rect x="5" y="54.5" width="54" height="4" rx="2" fill="#7fb8f5" opacity=".85"/></svg>`,
+  gold: `<svg viewBox="0 0 64 64" aria-hidden="true"><defs>
+    <linearGradient id="icGf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset="1" stop-color="#c98a12"/></linearGradient>
+    <linearGradient id="icGt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#f4c542"/></linearGradient></defs>
+    <path d="M2 55 L8 43 H28 L34 55 Z" fill="url(#icGf)"/><path d="M8 43 L11 38 H26 L28 43 Z" fill="url(#icGt)"/>
+    <path d="M30 55 L36 43 H56 L62 55 Z" fill="url(#icGf)"/><path d="M36 43 L39 38 H54 L56 43 Z" fill="url(#icGt)"/>
+    <path d="M16 41 L22 29 H42 L48 41 Z" fill="url(#icGf)"/><path d="M22 29 L25 24 H40 L42 29 Z" fill="url(#icGt)"/></svg>`,
+  land: `<svg viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="47" cy="17" r="7.5" fill="#ffd166"/>
+    <path d="M0 47 Q16 28 33 41 T64 36 V64 H0 Z" fill="#35c47a"/>
+    <path d="M0 57 Q20 41 41 52 T64 48 V64 H0 Z" fill="#1f9d5a"/>
+    <path d="M21 45 V22" stroke="#eafff3" stroke-width="2.2" stroke-linecap="round"/><path d="M21.5 22.5 L36 28 L21.5 33.5 Z" fill="#ff6b6b"/></svg>`,
+  goldloan: `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="icCn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#e58a22"/></linearGradient></defs>
+    <rect x="12" y="45" width="40" height="9" fill="#b9650f"/><ellipse cx="32" cy="54" rx="20" ry="6" fill="#b9650f"/><ellipse cx="32" cy="45" rx="20" ry="6" fill="url(#icCn)"/>
+    <rect x="12" y="33" width="40" height="9" fill="#b9650f"/><ellipse cx="32" cy="42" rx="20" ry="6" fill="#b9650f"/><ellipse cx="32" cy="33" rx="20" ry="6" fill="url(#icCn)"/>
+    <rect x="12" y="21" width="40" height="9" fill="#b9650f"/><ellipse cx="32" cy="30" rx="20" ry="6" fill="#b9650f"/><ellipse cx="32" cy="21" rx="20" ry="6" fill="url(#icCn)"/>
+    <ellipse cx="32" cy="21" rx="12" ry="3.3" fill="none" stroke="#b9650f" stroke-width="1.4" opacity=".7"/></svg>`,
+  stock: `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="icSt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcd0ff"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs>
+    <rect x="7" y="40" width="9" height="17" rx="2" fill="url(#icSt)"/><rect x="21" y="32" width="9" height="25" rx="2" fill="url(#icSt)"/>
+    <rect x="35" y="36" width="9" height="21" rx="2" fill="url(#icSt)"/><rect x="49" y="22" width="9" height="35" rx="2" fill="url(#icSt)"/>
+    <path d="M6 30 L20 20 L32 25 L52 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43 8 L54 7 L53 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+
+let invActive = (() => { try { const k = localStorage.getItem(INV_KEY); return INV_TABS.some(t => t.key === k) ? k : 'gold'; } catch(e) { return 'gold'; } })();
+let invSwipeTs = 0;
+
+// ── tiny helpers ─────────────────────────────────────
+const gEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function gMoney(v) {                       // signed compact INR (fmtK/fmtCr drop the sign handling we need)
+  if (v == null || !isFinite(v)) return '—';
+  const a = Math.abs(v), s = v < 0 ? '-' : '';
+  if (a >= 1e7) return s + '₹' + (a / 1e7).toFixed(2) + 'Cr';
+  if (a >= 1e5) return s + '₹' + (a / 1e5).toFixed(2) + 'L';
+  return s + '₹' + Math.round(a).toLocaleString('en-IN');
+}
+const gRs    = v => (v == null || !isFinite(v)) ? '—' : '₹' + Math.round(v).toLocaleString('en-IN');
+const gGrams = v => (Math.round(v * 1000) / 1000).toLocaleString('en-IN', { maximumFractionDigits: 3 }) + ' g';
+const gPct   = v => (v == null || !isFinite(v)) ? '' : Math.abs(v).toFixed(1) + '%';
+
+// ════════ LIVE RATE ENGINE ═══════════════════════════
+let goldRate = { spot24: null, asOf: null, fetchedAt: 0, status: 'idle', err: '', loading: false };
+let goldFetching = null;
+
+function goldCfg() {
+  try {
+    const c = JSON.parse(localStorage.getItem(GOLD_CFG_KEY) || '{}');
+    return { premium: isFinite(+c.premium) ? +c.premium : 0, manual: +c.manual > 0 ? +c.manual : null };
+  } catch(e) { return { premium: 0, manual: null }; }
+}
+function saveGoldCfg(c) { try { localStorage.setItem(GOLD_CFG_KEY, JSON.stringify(c)); } catch(e) {} }
+function loadGoldCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem(GOLD_CACHE_KEY) || 'null');
+    if (c && c.spot24 > 0) goldRate = { ...goldRate, spot24: c.spot24, asOf: c.asOf || null, fetchedAt: c.fetchedAt || 0, status: 'cached' };
+  } catch(e) {}
+}
+
+// Effective ₹/g for 24K (manual override wins, otherwise live spot + premium)
+function goldRate24() {
+  const cfg = goldCfg();
+  if (cfg.manual) return cfg.manual;
+  if (goldRate.spot24 > 0) return goldRate.spot24 * (1 + cfg.premium / 100);
+  return null;
+}
+function goldRateFor(carat) { const r = goldRate24(); return r == null ? null : r * (carat / 24); }
+function goldHoldingValue(h) { const r = goldRateFor(h.carat); return r == null ? null : h.grams * r; }
+
+async function fetchGoldRate(force) {
+  if (goldFetching) return goldFetching;
+  if (!force && goldRate.status === 'live' && Date.now() - goldRate.fetchedAt < GOLD_MIN_GAP_MS) return;
+  goldRate.loading = true;
+  if (!(goldRate.spot24 > 0)) goldRate.status = 'loading';
+  renderGoldRateStrip();
+  goldFetching = (async () => {
+    const ctrl = new AbortController();
+    const to = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      // minute-bucketed param: defeats any cache-first service worker without hammering the API
+      const res = await fetch(GOLD_API + '&_=' + Math.floor(Date.now() / 60000), { signal: ctrl.signal, cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const j = await res.json();
+      const p = Number(j && j.xau && j.xau.price);
+      if (!(p > 0) || j.xau.currency !== 'INR' || j.xau.unit !== 'gram') throw new Error('Unexpected response');
+      const stale = !!(j.stale || (j.data_state && j.data_state.status === 'stale'));
+      goldRate = { spot24: p, asOf: j.price_as_of || j.updated_at || new Date().toISOString(), fetchedAt: Date.now(),
+                   status: stale ? 'stale' : 'live', err: '', loading: false };
+      try { localStorage.setItem(GOLD_CACHE_KEY, JSON.stringify({ spot24: p, asOf: goldRate.asOf, fetchedAt: goldRate.fetchedAt })); } catch(e) {}
+    } catch(e) {
+      goldRate = { ...goldRate, loading: false, err: e.name === 'AbortError' ? 'Timed out' : (e.message || 'Network error'),
+                   status: goldRate.spot24 > 0 ? 'cached' : 'error' };
+    } finally {
+      clearTimeout(to); goldFetching = null;
+      renderInvestExtras();
+    }
+  })();
+  return goldFetching;
+}
+function refreshGoldRate() {
+  if (goldRate.status === 'live' && Date.now() - goldRate.fetchedAt < GOLD_MIN_GAP_MS) { toast('Already up to date — rates refresh every minute'); return; }
+  fetchGoldRate(true);
+}
+setInterval(() => {
+  if (document.visibilityState === 'visible' && activeTab === 'invest' && invActive === 'gold') fetchGoldRate(false);
+}, GOLD_AUTO_MS);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && activeTab === 'invest' && invActive === 'gold'
+      && Date.now() - goldRate.fetchedAt > GOLD_AUTO_MS) fetchGoldRate(false);
+});
+
+// ════════ GOLD HOLDINGS ══════════════════════════════
+function goldTotals() {
+  const hs = (D.gold || []).filter(h => h && h.grams > 0);
+  let grams = 0, pure = 0, invested = 0, value = 0, known = true;
+  hs.forEach(h => {
+    grams += h.grams; pure += h.grams * h.carat / 24; invested += h.invested || 0;
+    const v = goldHoldingValue(h); if (v == null) known = false; else value += v;
+  });
+  return { n: hs.length, grams, pure, invested,
+           value: known ? value : null, ret: known ? value - invested : null,
+           retPct: (known && invested > 0) ? (value - invested) / invested * 100 : null };
+}
+
+function renderGoldRateStrip() {
+  const el = document.getElementById('gold-rate'); if (!el) return;
+  const cfg = goldCfg(), r24 = goldRate24();
+  let dot = 'off', status = 'Rate unavailable';
+  if (cfg.manual)                          { dot = 'fixed'; status = 'Fixed rate'; }
+  else if (goldRate.status === 'live')     { dot = 'live';  status = 'Live'; }
+  else if (goldRate.status === 'stale')    { dot = 'warn';  status = 'Delayed'; }
+  else if (goldRate.status === 'cached')   { dot = 'warn';  status = 'Offline · last known'; }
+  else if (goldRate.loading)               { dot = 'warn';  status = 'Fetching live rate…'; }
+  let time = '';
+  if (!cfg.manual && goldRate.asOf) {
+    const d = new Date(goldRate.asOf);
+    if (!isNaN(d)) {
+      const same = d.toDateString() === new Date().toDateString();
+      time = (same ? 'Updated ' : 'As of ' + d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ', ')
+           + d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+    }
+  }
+  let note;
+  if (cfg.manual)               note = `Using your fixed 24K rate of ${gRs(cfg.manual)}/g · change in ⚙`;
+  else if (goldRate.spot24 > 0) note = `Spot ${gRs(goldRate.spot24)}/g${cfg.premium ? ` ${cfg.premium > 0 ? '+' : '−'} ${Math.abs(cfg.premium)}% premium` : ''} · xaus.com (international rate, before Indian duty &amp; GST)`;
+  else                          note = 'Could not load the live rate. Tap ⚙ to set a fixed rate, or retry ⟳';
+  el.innerHTML = `<div class="g-rate">
+    <div class="g-rate-top">
+      <span class="g-dot ${dot}"></span><span class="g-status">${status}</span><span class="g-time">${time}</span>
+      <span style="flex:1"></span>
+      <button class="btn-sm g-refresh ${goldRate.loading ? 'spin' : ''}" onclick="refreshGoldRate()" title="Refresh rate" aria-label="Refresh rate">⟳</button>
+      <button class="btn-sm" onclick="openGoldRateSettings()" title="Rate settings" aria-label="Rate settings">⚙</button>
+    </div>
+    <div class="g-rate-vals">
+      <div><div class="gl">24K / gram</div><div class="gv">${gRs(r24)}</div></div>
+      <div><div class="gl">22K / gram</div><div class="gv">${gRs(r24 == null ? null : r24 * 22 / 24)}</div></div>
+      <div><div class="gl">18K / gram</div><div class="gv">${gRs(r24 == null ? null : r24 * 18 / 24)}</div></div>
+    </div>
+    <div class="g-rate-note">${note}</div></div>`;
+}
+
+function renderGold() {
+  renderGoldRateStrip();
+  const kp = document.getElementById('gold-kpis'), list = document.getElementById('gold-list');
+  if (!kp || !list) return;
+  const hs = (D.gold || []).filter(h => h && h.grams > 0);
+  if (!hs.length) {
+    kp.innerHTML = '';
+    list.innerHTML = '<div class="empty">No gold holdings yet. Tap + to add one, or import your sheet from the Upload tab.</div>';
+    return;
+  }
+  const T = goldTotals();
+  const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+  const bg  = dark ? 'linear-gradient(135deg,#1f1708 0%,#3b2a08 58%,#241a05 100%)' : 'linear-gradient(135deg,#b7791f 0%,#92610f 55%,#744a0a 100%)';
+  const dc1 = dark ? 'rgba(245,197,66,.34)' : 'rgba(255,255,255,.20)';
+  const dc2 = dark ? 'rgba(201,140,30,.40)' : 'rgba(255,225,120,.42)';
+  const dc3 = dark ? 'rgba(120,80,10,.40)'  : 'rgba(255,255,255,.12)';
+  const up = T.ret != null && T.ret >= 0;
+  const retCol = T.ret == null ? '#fcd34d' : up ? '#a7f3d0' : '#fca5a5';
+  const r24 = goldRate24();
+
+  kp.innerHTML = `
+    <div style="position:relative;border-radius:20px;overflow:hidden;background:${bg};padding:20px 18px 16px;margin-bottom:10px;box-shadow:0 8px 32px rgba(0,0,0,.28);">
+      <div style="position:absolute;top:-26px;right:-26px;width:86px;height:86px;border-radius:50%;background:${dc1};pointer-events:none;"></div>
+      <div style="position:absolute;top:-8px;right:38px;width:56px;height:56px;border-radius:50%;background:${dc2};pointer-events:none;"></div>
+      <div style="position:absolute;bottom:-22px;left:-18px;width:76px;height:76px;border-radius:50%;background:${dc3};pointer-events:none;"></div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <span style="font-size:20px;">🥇</span>
+        <div>
+          <div style="font-size:11px;color:rgba(255,255,255,.65);letter-spacing:.8px;text-transform:uppercase;font-weight:500;">Gold Holdings</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.45);">${T.n} holding${T.n === 1 ? '' : 's'} · ${gGrams(T.grams)} · ${gGrams(T.pure)} pure (24K)</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:rgba(255,255,255,.55);margin-bottom:2px;">Current Value</div>
+      <div style="font-size:30px;font-weight:800;color:#fff;letter-spacing:-.5px;line-height:1.1;margin-bottom:3px;">${T.value == null ? '—' : gMoney(T.value)}</div>
+      <div style="font-size:10px;color:rgba(255,255,255,.45);margin-bottom:14px;">${r24 == null ? 'Set a rate to value your gold' : 'at ' + gRs(r24) + '/g (24K) market rate'}</div>
+      <div style="height:1px;background:rgba(255,255,255,.12);margin-bottom:14px;"></div>
+      <div style="display:flex;align-items:center;">
+        <div style="flex:1;">
+          <div style="font-size:10px;color:rgba(255,255,255,.5);margin-bottom:2px;">Invested</div>
+          <div style="font-size:16px;font-weight:800;color:#fff;">${gMoney(T.invested)}</div>
+          <div style="font-size:9px;color:rgba(255,255,255,.35);margin-top:1px;">avg ${gRs(T.grams ? T.invested / T.grams : null)}/g</div>
+        </div>
+        <div style="width:1px;height:44px;background:rgba(255,255,255,.15);margin:0 10px;"></div>
+        <div style="flex:1;">
+          <div style="font-size:10px;color:rgba(255,255,255,.5);margin-bottom:2px;">Total Return</div>
+          <div style="font-size:16px;font-weight:800;color:${retCol};">${T.ret == null ? '—' : (up ? '▲ ' : '▼ ') + gMoney(Math.abs(T.ret))}</div>
+          <div style="font-size:9px;color:rgba(255,255,255,.35);margin-top:1px;">${T.retPct == null ? '' : (up ? '+' : '−') + gPct(T.retPct) + ' on invested'}</div>
+        </div>
+      </div>
+    </div>`;
+
+  // newest first; undated holdings last
+  const dkey = h => h.date ? (parseDateStr(h.date).getTime() || 0) : 0;
+  const sorted = [...hs].sort((a, b) => dkey(b) - dkey(a));
+  list.innerHTML = sorted.map(h => {
+    const val = goldHoldingValue(h), ret = val == null ? null : val - (h.invested || 0);
+    const pct = (ret != null && h.invested > 0) ? ret / h.invested * 100 : null;
+    const upH = ret != null && ret >= 0;
+    const cc = h.carat === 24 ? 'c24' : h.carat === 22 ? 'c22' : 'co';
+    const caratTxt = (Number.isInteger(h.carat) ? h.carat : h.carat) + 'K';
+    const cost = h.grams > 0 ? h.invested / h.grams : null;
+    return `<div class="lcard g-card">
+      <div class="lt">
+        <div>
+          <div class="g-top"><span class="g-carat ${cc}">${caratTxt}</span><span class="g-grams">${gGrams(h.grams)}</span></div>
+          <div class="ld">${h.date ? fmtDate(h.date) : 'No date'} · ${gRs(cost)}/g${h.note ? ` <span class="ltag" style="margin-left:4px;">${gEsc(h.note)}</span>` : ''}</div>
+        </div>
+        <div class="g-val">
+          <div class="la">${val == null ? '—' : gMoney(val)}</div>
+          <div class="g-ret ${ret == null ? 'na' : upH ? 'up' : 'dn'}">${ret == null ? '—' : (upH ? '▲ ' : '▼ ') + gMoney(Math.abs(ret)) + (pct == null ? '' : ' · ' + gPct(pct))}</div>
+        </div>
+      </div>
+      <div class="g-foot">
+        <div class="ltags"><span class="ltag">Invested ${gMoney(h.invested)}</span>${h.carat !== 24 ? `<span class="ltag">Pure ${gGrams(h.grams * h.carat / 24)}</span>` : ''}</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="btn-sm" onclick="openEditGold('${h.id}')">✏️ Edit</button>
+          <button class="icon-btn del" onclick="deleteGold('${h.id}')" aria-label="Delete">🗑</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── add / edit / delete ──────────────────────────────
+let goldLastEdit = 'amt';
+function openAddGold() {
+  clearForm('goldModal');
+  document.getElementById('gold-edit-id').value = '';
+  document.getElementById('goldModal-title').textContent = 'Add Gold';
+  document.getElementById('gold-save-btn').textContent = 'Add Gold';
+  document.getElementById('gold-date').value = fmtDateISO(new Date());
+  document.getElementById('gold-carat').value = '24';
+  goldLastEdit = 'amt';
+  updateGoldPreview();
+  openModal('goldModal');
+}
+function openEditGold(id) {
+  const h = (D.gold || []).find(x => x.id === id); if (!h) return;
+  clearForm('goldModal');
+  document.getElementById('gold-edit-id').value = id;
+  document.getElementById('goldModal-title').textContent = 'Edit Gold';
+  document.getElementById('gold-save-btn').textContent = 'Save Changes';
+  const sel = document.getElementById('gold-carat');
+  if (![...sel.options].some(o => +o.value === +h.carat)) sel.add(new Option(h.carat + 'K', h.carat));
+  sel.value = String(h.carat);
+  document.getElementById('gold-date').value = h.date ? fmtDateISO(h.date) : '';
+  document.getElementById('gold-grams').value = h.grams;
+  document.getElementById('gold-invested').value = h.invested;
+  document.getElementById('gold-ppg').value = h.grams > 0 ? +(h.invested / h.grams).toFixed(2) : '';
+  document.getElementById('gold-note').value = h.note || '';
+  goldLastEdit = 'amt';
+  updateGoldPreview();
+  openModal('goldModal');
+}
+function goldSync(src) {
+  const g = parseFloat(document.getElementById('gold-grams').value);
+  const p = parseFloat(document.getElementById('gold-ppg').value);
+  const a = parseFloat(document.getElementById('gold-invested').value);
+  const setA = v => document.getElementById('gold-invested').value = +v.toFixed(2);
+  const setP = v => document.getElementById('gold-ppg').value = +v.toFixed(2);
+  if (src === 'ppg') { goldLastEdit = 'ppg'; if (g > 0 && p > 0) setA(g * p); }
+  else if (src === 'amt') { goldLastEdit = 'amt'; if (g > 0 && a > 0) setP(a / g); }
+  else if (src === 'grams' && g > 0) { if (goldLastEdit === 'ppg' && p > 0) setA(g * p); else if (a > 0) setP(a / g); }
+  updateGoldPreview();
+}
+function updateGoldPreview() {
+  const el = document.getElementById('gold-preview'); if (!el) return;
+  const g = parseFloat(document.getElementById('gold-grams').value), c = parseFloat(document.getElementById('gold-carat').value);
+  const a = parseFloat(document.getElementById('gold-invested').value);
+  const v = (g > 0 && c > 0) ? goldHoldingValue({ grams: g, carat: c }) : null;
+  if (v == null) { el.style.display = 'none'; return; }
+  const r = a > 0 ? v - a : null;
+  el.style.display = 'block';
+  el.innerHTML = `Value at today's rate: <b style="color:var(--gold)">${gMoney(v)}</b>` +
+    (r == null ? '' : ` · <b style="color:${r >= 0 ? 'var(--green)' : 'var(--red)'}">${r >= 0 ? '▲' : '▼'} ${gMoney(Math.abs(r))} (${gPct(r / a * 100)})</b>`);
+}
+async function saveGold() {
+  const id    = document.getElementById('gold-edit-id').value;
+  const date  = document.getElementById('gold-date').value;
+  const carat = parseFloat(document.getElementById('gold-carat').value);
+  const grams = parseFloat(document.getElementById('gold-grams').value);
+  const ppg   = parseFloat(document.getElementById('gold-ppg').value);
+  let invested = parseFloat(document.getElementById('gold-invested').value);
+  const note  = document.getElementById('gold-note').value.trim();
+  if (!(carat > 0 && carat <= 24)) { toast('Select a valid carat'); return; }
+  if (!(grams > 0)) { toast('Enter the weight in grams'); return; }
+  if (!(invested > 0) && ppg > 0) invested = grams * ppg;
+  if (!(invested > 0)) { toast('Enter the amount invested or price per gram'); return; }
+  const data = { date: date ? fmtDate(date) : '', carat, grams: +grams.toFixed(3), invested: +invested.toFixed(2), note,
+                 ts: firebase.firestore.FieldValue.serverTimestamp() };
+  try {
+    if (id) await globalCol('gold').doc(id).set(data); else await globalCol('gold').add(data);
+    closeModal('goldModal');
+    toast(id ? 'Gold updated ✓' : 'Gold added ✓');
+  } catch(e) { toast('Error: ' + e.message); }
+}
+async function deleteGold(id) {
+  if (!confirm('Delete this gold holding?')) return;
+  try { await globalCol('gold').doc(id).delete(); toast('Gold holding deleted'); }
+  catch(e) { toast('Error: ' + e.message); }
+}
+
+// ── rate settings ────────────────────────────────────
+function openGoldRateSettings() {
+  const cfg = goldCfg();
+  document.getElementById('gr-prem').value   = cfg.premium || '';
+  document.getElementById('gr-manual').value = cfg.manual || '';
+  document.getElementById('gr-local').value  = '';
+  document.getElementById('gr-info').innerHTML = goldRate.spot24 > 0
+    ? `Live spot (24K): <b style="color:var(--gold)">${gRs(goldRate.spot24)}/g</b>. This is the international market rate, so it excludes Indian import duty and GST and can sit below your jeweller's quote.`
+    : 'The live rate is not available right now. You can still set a fixed 24K rate below.';
+  openModal('goldRateModal');
+}
+function calibrateGoldPremium() {
+  const local = parseFloat(document.getElementById('gr-local').value);
+  if (!(goldRate.spot24 > 0)) { toast('Live rate not loaded yet — try again in a moment'); return; }
+  if (!(local > 0)) { toast("Enter your local 24K rate per gram"); return; }
+  document.getElementById('gr-prem').value = +((local / goldRate.spot24 - 1) * 100).toFixed(2);
+  document.getElementById('gr-manual').value = '';
+  toast('Premium calculated — tap Save to apply');
+}
+function saveGoldRateSettings() {
+  let prem = parseFloat(document.getElementById('gr-prem').value); if (!isFinite(prem)) prem = 0;
+  prem = Math.max(-50, Math.min(100, prem));
+  const manual = parseFloat(document.getElementById('gr-manual').value);
+  saveGoldCfg({ premium: prem, manual: manual > 0 ? manual : null });
+  closeModal('goldRateModal'); renderInvestExtras(); toast('Gold rate settings saved ✓');
+}
+function resetGoldRateSettings() {
+  saveGoldCfg({ premium: 0, manual: null });
+  closeModal('goldRateModal'); renderInvestExtras(); toast('Using live spot rate');
+}
+
+// ── Excel import helpers (gi.xlsx format) ────────────
+function goldParseDateCell(v) {
+  if (typeof v === 'number' && v > 25569 && v < 80000) {          // raw Excel serial
+    const dc = XLSX.SSF.parse_date_code(v);
+    if (dc) return { date: `${String(dc.d).padStart(2,'0')}-${String(dc.m).padStart(2,'0')}-${dc.y}`, note: '' };
+  }
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return { date: '', note: '' };
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return { date: fmtDate(s), note: '' };
+  if (/^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{4}$/.test(s)) {
+    const [d, m, y] = s.split(/[\/.-]/).map(Number);
+    return { date: `${String(d).padStart(2, '0')}-${String(m).padStart(2, '0')}-${y}`, note: '' };
+  }
+  if (/^\d+(\.\d+)?$/.test(s)) {                       // bare number: Excel serial date, or junk like "24"
+    const x = parseFloat(s);
+    if (x > 25569 && x < 80000) {
+      const dc = XLSX.SSF.parse_date_code(x);
+      if (dc) return { date: `${String(dc.d).padStart(2, '0')}-${String(dc.m).padStart(2, '0')}-${dc.y}`, note: '' };
+    }
+    return { date: '', note: '' };
+  }
+  return { date: '', note: s };                         // text such as "Digital"
+}
+
+// ════════ SWITCHER ═══════════════════════════════════
+function invPos(i) {
+  const n = INV_TABS.length, a = INV_TABS.findIndex(t => t.key === invActive);
+  let d = (((i - a) % n) + n) % n; if (d > Math.floor(n / 2)) d -= n;
+  return d;
+}
+function buildInvSwitcher() {
+  const stage = document.getElementById('inv-stage');
+  if (!stage || stage.dataset.built) return;
+  stage.innerHTML = INV_TABS.map((t, i) =>
+    `<button class="inv-card" type="button" role="tab" data-key="${t.key}" data-pos="${invPos(i)}" aria-label="${t.label}"
+       style="--card-bg:${t.bg};--card-accent:${t.accent};--card-glow:${t.glow};--card-fg:${t.fg}" onclick="invCardClick('${t.key}')">
+       <span class="ic-label">${t.label}</span><span class="ic-art">${INV_ICONS[t.key]}</span><span class="ic-val" id="icv-${t.key}">—</span></button>`).join('');
+  document.getElementById('inv-dots').innerHTML = INV_TABS.map(t =>
+    `<button class="inv-dot" type="button" data-key="${t.key}" aria-label="${t.label}" onclick="setInvActive('${t.key}')"></button>`).join('');
+  let sx = null, sy = null;
+  stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+  stage.addEventListener('pointercancel', () => { sx = null; });
+  stage.addEventListener('pointerup', e => {
+    if (sx == null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy) * 1.3) { invSwipeTs = Date.now(); invStep(dx < 0 ? 1 : -1); }
+  });
+  stage.dataset.built = '1';
+  applyInvPositions(); showInvPanel();
+}
+function invCardClick(key) { if (Date.now() - invSwipeTs < 320) return; setInvActive(key); }
+function invStep(dir) {
+  const n = INV_TABS.length, a = INV_TABS.findIndex(t => t.key === invActive);
+  setInvActive(INV_TABS[(a + dir + n) % n].key);
+}
+function applyInvPositions() {
+  document.querySelectorAll('#inv-stage .inv-card').forEach((el, i) => {
+    const np = invPos(i), op = parseInt(el.dataset.pos, 10);
+    if (isNaN(op) || Math.abs(np - op) <= 2) { el.dataset.pos = np; }
+    else {                                              // wrapping card: fade across instead of sweeping over the others
+      el.style.transition = 'none'; el.style.opacity = '0'; el.dataset.pos = np; void el.offsetWidth;
+      el.style.transition = '';
+      requestAnimationFrame(() => { el.style.opacity = ''; });
+    }
+    el.setAttribute('aria-selected', np === 0 ? 'true' : 'false');
+  });
+  document.querySelectorAll('#inv-dots .inv-dot').forEach(d => d.classList.toggle('on', d.dataset.key === invActive));
+}
+function showInvPanel() {
+  INV_TABS.forEach(t => { const p = document.getElementById('inv-panel-' + t.key); if (p) p.classList.toggle('active', t.key === invActive); });
+}
+function setInvActive(key) {
+  if (!INV_TABS.some(t => t.key === key)) return;
+  invActive = key;
+  try { localStorage.setItem(INV_KEY, key); } catch(e) {}
+  applyInvPositions(); showInvPanel();
+  if (key === 'gold' && activeTab === 'invest') fetchGoldRate(false);
+}
+function onInvestTabShown() {
+  buildInvSwitcher(); applyInvPositions(); showInvPanel(); renderInvSwitcher();
+  if (invActive === 'gold') fetchGoldRate(false);
+}
+
+function portLatest(key) {
+  const ms = Object.keys(D.portfolio || {}).map(k => parseInt(k.replace('m', ''), 10)).filter(m => !isNaN(m)).sort((a, b) => b - a);
+  for (const m of ms) {
+    const p = D.portfolio['m' + m] || {};
+    if (ASSET_KEYS.reduce((s, k) => s + (p[k] || 0), 0) > 0) return { m, v: p[key] || 0, p };
+  }
+  return null;
+}
+function renderInvSwitcher() {
+  const set = (k, txt) => { const el = document.getElementById('icv-' + k); if (el) el.textContent = txt; };
+  const fdAct = (D.fd || []).filter(f => f.status !== 'Closed');
+  set('fd', fmtCr(fdAct.reduce((s, f) => s + (f.capital || 0), 0)));
+  const gv = goldTotals().value;
+  set('gold', gv == null ? '—' : gMoney(gv));
+  const l = portLatest('land');  set('land',  l ? fmtCr(l.v) : '—');
+  const st = portLatest('stock'); set('stock', st ? fmtCr(st.v) : '—');
+  set('goldloan', fmtCr((D.gl || []).filter(g => g.status !== 'Closed').reduce((s, g) => s + (g.capital || 0), 0)));
+}
+
+// ════════ LAND & STOCK (backed by the Portfolio tab) ═══
+function openPortfolioFromInvest() {
+  const latest = Object.keys(D.portfolio || {}).map(k => parseInt(k.replace('m', ''), 10)).filter(m => !isNaN(m)).sort((a, b) => b - a)[0];
+  switchTab('portfolio', document.querySelector("nav button[onclick*=\"'portfolio'\"]"));
+  setPortMonth(latest != null ? latest : new Date().getMonth());
+  openPortModal();
+}
+function renderPortAssetPanel(key) {
+  const cfg = {
+    land:  { el: 'land-body',  title: 'Land',          icon: '🏞️', accent: '#3ddc97', dark: ['#0f3d2e', '#06231a'], light: ['#0f7a4f', '#0b5e3c'], dc: 'rgba(61,220,151,.30)' },
+    stock: { el: 'stock-body', title: 'Stock / REIT',  icon: '📈', accent: '#b39bff', dark: ['#2a1b5e', '#140d33'], light: ['#6d4ad8', '#4b2fa8'], dc: 'rgba(179,155,255,.30)' }
+  }[key];
+  const wrap = document.getElementById(cfg.el); if (!wrap) return;
+  const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+  const months = Object.keys(D.portfolio || {}).map(k => parseInt(k.replace('m', ''), 10)).filter(m => !isNaN(m)).sort((a, b) => a - b)
+    .filter(m => ASSET_KEYS.reduce((s, k) => s + ((D.portfolio['m' + m] || {})[k] || 0), 0) > 0);
+  const btn = `<button class="btn btn-gold" style="margin-bottom:12px;" onclick="openPortfolioFromInvest()">✏️ Update ${cfg.title} value in Portfolio</button>`;
+  if (!months.length) {
+    wrap.innerHTML = `<div class="sec">${cfg.title}</div><div class="card"><div class="empty">No portfolio data for ${currentYear} yet. ${cfg.title} is tracked from your monthly Portfolio values.</div></div>${btn}`;
+    return;
+  }
+  const series = months.map(m => ({ m, v: (D.portfolio['m' + m] || {})[key] || 0 }));
+  const last = series[series.length - 1], prev = series[series.length - 2], first = series[0];
+  const chg  = prev && prev.v > 0 ? (last.v - prev.v) / prev.v * 100 : null;
+  const chgA = prev ? last.v - prev.v : null;
+  const ytd  = series.length > 1 && first.v > 0 ? (last.v - first.v) / first.v * 100 : null;
+  const doc  = D.portfolio['m' + last.m] || {};
+  const tot  = ASSET_KEYS.reduce((s, k) => s + (doc[k] || 0), 0);
+  const share = tot > 0 ? last.v / tot * 100 : null;
+  const [c1, c2] = dark ? cfg.dark : cfg.light;
+  const arrow = v => v == null ? '' : (v >= 0 ? '▲ ' : '▼ ');
+  const col = v => v == null ? '#fcd34d' : v >= 0 ? '#a7f3d0' : '#fca5a5';
+  const max = Math.max(...series.map(s => s.v), 1);
+  const bars = MSHORT.map((_, m) => {
+    const s = series.find(x => x.m === m);
+    const h = s && s.v > 0 ? Math.max(4, s.v / max * 74) : 0;
+    return `<div class="pa-bar-col"><div class="pa-bar" style="height:${h}px;background:${cfg.accent};opacity:${s && m === last.m ? 1 : .5};"></div></div>`;
+  }).join('');
+  const lbls = MSHORT.map((n, m) => `<div class="${m === last.m ? 'now' : ''}">${n[0]}</div>`).join('');
+
+  wrap.innerHTML = `<div class="sec">${cfg.title}</div>
+    <div style="position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,${c1} 0%,${c2} 100%);padding:20px 18px 16px;margin-bottom:10px;box-shadow:0 8px 32px rgba(0,0,0,.28);">
+      <div style="position:absolute;top:-26px;right:-26px;width:86px;height:86px;border-radius:50%;background:${cfg.dc};pointer-events:none;"></div>
+      <div style="position:absolute;bottom:-22px;left:-18px;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none;"></div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <span style="font-size:20px;">${cfg.icon}</span>
+        <div><div style="font-size:11px;color:rgba(255,255,255,.65);letter-spacing:.8px;text-transform:uppercase;font-weight:500;">${cfg.title}</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.45);">${MONTHS[last.m]} ${currentYear} · from Portfolio</div></div>
+      </div>
+      <div style="font-size:30px;font-weight:800;color:#fff;letter-spacing:-.5px;line-height:1.1;margin-bottom:4px;">${last.v > 0 ? fmtCr(last.v) : '₹0'}</div>
+      <div style="font-size:11px;font-weight:700;color:${col(chg)};margin-bottom:14px;">${chg == null ? '<span style="color:rgba(255,255,255,.45);font-weight:500;">No previous month to compare</span>'
+        : arrow(chg) + gPct(chg) + ` <span style="color:rgba(255,255,255,.5);font-weight:500;">(${chgA >= 0 ? '+' : '−'}${gMoney(Math.abs(chgA))}) vs ${MONTHS[prev.m]}</span>`}</div>
+      <div style="height:1px;background:rgba(255,255,255,.12);margin-bottom:14px;"></div>
+      <div style="display:flex;align-items:center;">
+        <div style="flex:1;"><div style="font-size:10px;color:rgba(255,255,255,.5);margin-bottom:2px;">Share of portfolio</div>
+          <div style="font-size:16px;font-weight:800;color:#fff;">${share == null ? '—' : share.toFixed(1) + '%'}</div></div>
+        <div style="width:1px;height:40px;background:rgba(255,255,255,.15);margin:0 10px;"></div>
+        <div style="flex:1;"><div style="font-size:10px;color:rgba(255,255,255,.5);margin-bottom:2px;">Since ${MONTHS[first.m].slice(0, 3)}</div>
+          <div style="font-size:16px;font-weight:800;color:${col(ytd)};">${ytd == null ? '—' : arrow(ytd) + gPct(ytd)}</div></div>
+      </div>
+    </div>
+    <div class="card"><div class="card-title">Monthly Value · ${currentYear}</div>
+      <div class="pa-bars">${bars}</div><div class="pa-lbls">${lbls}</div></div>
+    ${btn}`;
+}
+
+function renderInvestExtras() {
+  try { renderGold(); renderPortAssetPanel('land'); renderPortAssetPanel('stock'); renderInvSwitcher(); }
+  catch(e) { console.error('renderInvestExtras failed:', e); }
+}
+
 function renderInvest() {
   // FD — sort ascending by date
   const sortedFD = [...D.fd].sort((a,b) => {
@@ -2987,6 +3737,7 @@ function renderInvest() {
         </div></div>`;
     }).join('');
   }
+  renderInvestExtras();
 }
 
 // ── Gold Loan CRUD ────────────────────────────────────
@@ -3123,13 +3874,18 @@ const FORMAT_DEFS = {
   goldloan: {
     title: '📋 Column Format — Gold Loans',
     cols: ['Given Date (YYYY-MM-DD)','Capital ₹','Rate (%/mo)','Release Date (opt)','Months (opt)','Status (Active/Closed)','Loan Number (opt)']
+  },
+  gold: {
+    title: '📋 Column Format — Gold Investments',
+    cols: ['S.No (ignored)','Date (YYYY-MM-DD, or text e.g. Digital)','Carat (24 / 22 / 18)','Gram','Invested ₹','Invested rounded ₹ (used if filled)','Cost ₹/g (opt)'],
+    note: 'Value / Return columns are ignored — they are calculated live from the market gold rate. Importing replaces all existing gold holdings.'
   }
 };
 
 function selectUploadType(type) {
   uploadType = type;
   // Update card selection UI
-  ['daily','portfolio','fd','goldloan'].forEach(t => {
+  ['daily','portfolio','fd','goldloan','gold'].forEach(t => {
     document.getElementById('ut-'+t).classList.toggle('selected', t === type);
   });
   // Update format box
@@ -3137,7 +3893,7 @@ function selectUploadType(type) {
   document.getElementById('format-title').textContent = def.title;
   document.getElementById('format-cols').innerHTML = def.cols.map((c,i) =>
     `<span class="format-col">${i+1}. ${c}</span>`
-  ).join(' ');
+  ).join(' ') + (def.note ? `<div style="font-size:10px;color:var(--muted);margin-top:8px;line-height:1.5;">${def.note}</div>` : '');
   // Clear any existing preview
   clearUpload();
 }
@@ -3186,7 +3942,9 @@ function processXLSX(file) {
           }
         }
       });
-      const rows  = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
+      // Gold sheets need raw values: date cells come through as Excel serials
+      // (exact), not display text such as "5/2/24" (ambiguous, 2-digit year).
+      const rows  = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: uploadType === 'gold' });
       const data  = rows.slice(1).filter(r => r.some(c => c !== ''));
       uploadParsed = parseUpload(uploadType, data);
       if (!uploadParsed.length) { toast('⚠️ No valid rows found — check column format'); return; }
@@ -3230,6 +3988,14 @@ function parseUpload(type, rows) {
       return { date, capital:cap, rate, releaseDate, months, status, interest, total: interest ? cap+interest : 0, notes:'', loanNo };
     }).filter(r => r.date && r.date !== '—' && r.capital);
   }
+  if (type === 'gold') {
+    return rows.map(r => {
+      const carat = n2(r[2]), grams = n2(r[3]), cost = n2(r[6]);
+      const invested = n2(r[5]) || n2(r[4]) || ((cost && grams) ? cost * grams : 0);
+      const d = goldParseDateCell(r[1]);
+      return { date: d.date, carat, grams: +grams.toFixed(3), invested: +invested.toFixed(2), note: d.note };
+    }).filter(r => r.carat > 0 && r.carat <= 24 && r.grams > 0 && r.invested > 0);   // drops Total / helper rows
+  }
   return [];
 }
 
@@ -3258,6 +4024,10 @@ function showUploadPreview(data, type) {
     const active = data.filter(r=>r.status!=='Closed').length;
     statsHTML += `<div class="pstat"><span class="pstat-val">${fmtK(totCap)}</span>Total Capital</div>`;
     statsHTML += `<div class="pstat"><span class="pstat-val">${active}</span>Active</div>`;
+  } else if (type === 'gold') {
+    const g = data.reduce((s,r)=>s+r.grams,0), inv = data.reduce((s,r)=>s+r.invested,0);
+    statsHTML += `<div class="pstat"><span class="pstat-val">${gGrams(g)}</span>Total Weight</div>`;
+    statsHTML += `<div class="pstat"><span class="pstat-val">${fmtK(inv)}</span>Invested</div>`;
   }
   document.getElementById('preview-stats').innerHTML = statsHTML;
 
@@ -3276,6 +4046,9 @@ function showUploadPreview(data, type) {
   } else if (type === 'goldloan') {
     headers = ['Date','Capital','Rate','Status','Release','Interest'];
     rows = preview.map(r => [r.date, fmt(r.capital), r.rate+'%/mo', `<span class="badge ${r.status==='Closed'?'br':'bo'}">${r.status}</span>`, r.releaseDate||'—', r.interest?fmt(r.interest):'—']);
+  } else if (type === 'gold') {
+    headers = ['Date','Carat','Gram','Invested','₹/g','Note'];
+    rows = preview.map(r => [r.date || '<span style="color:var(--muted)">—</span>', r.carat+'K', gGrams(r.grams), fmt(r.invested), gRs(r.invested/r.grams), gEsc(r.note) || '—']);
   }
 
   document.getElementById('preview-table').innerHTML =
@@ -3294,6 +4067,7 @@ async function confirmUpload() {
   if (!uploadParsed.length) return;
   const year=parseInt(document.getElementById('ul-year').value)||currentYear;
   const type=uploadType; const total=uploadParsed.length;
+  if (type==='gold' && (D.gold||[]).length && !confirm(`This replaces your ${(D.gold||[]).length} existing gold holding(s) with the ${total} row(s) in this file. Continue?`)) return;
   const importBtn=document.getElementById('import-btn');
   importBtn.disabled=true; importBtn.textContent='Importing…';
   const pw=document.getElementById('progress-wrap'); pw.style.display='block';
@@ -3313,6 +4087,9 @@ async function confirmUpload() {
     } else if(type==='goldloan'){
       setProgress(0,'Clearing existing Gold Loan records…');
       await deleteQueryDocs(await globalCol('gl').get());
+    } else if(type==='gold'){
+      setProgress(0,'Clearing existing gold holdings…');
+      await deleteQueryDocs(await globalCol('gold').get());
     }
     const BATCH_SIZE=400; let done=0;
     for(let i=0;i<total;i+=BATCH_SIZE){
@@ -3323,11 +4100,12 @@ async function confirmUpload() {
         else if(type==='portfolio') ref=col('portfolio',year).doc(`m${item.month}`);
         else if(type==='fd') ref=globalCol('fd').doc();
         else if(type==='goldloan') ref=globalCol('gl').doc();
+        else if(type==='gold') ref=globalCol('gold').doc();
         batch.set(ref,{...item,ts:firebase.firestore.FieldValue.serverTimestamp()});
       });
       await batch.commit(); done+=chunk.length; setProgress(done);
     }
-    const typeLabels={daily:'Daily Entries',portfolio:'Portfolio',fd:'Fixed Deposits',goldloan:'Gold Loans'};
+    const typeLabels={daily:'Daily Entries',portfolio:'Portfolio',fd:'Fixed Deposits',goldloan:'Gold Loans',gold:'Gold Investments'};
     uploadHistory.unshift({type:typeLabels[type]||type,count:total,year,time:new Date().toLocaleTimeString()});
     renderUploadHistory(); setSyncDot(true);
     toast(`✓ ${total} rows imported into ${year}`); clearUpload();
@@ -3579,6 +4357,10 @@ if ('serviceWorker' in navigator) {
 }
 // Apply theme immediately on script parse (before auth)
 (function(){ const t=localStorage.getItem('aha-theme')||'dark'; document.documentElement.setAttribute('data-theme',t); })();
+
+// Investments: restore last-known gold rate and build the switcher
+loadGoldCache();
+buildInvSwitcher();
 
 // ── Catch firebase script load failures ──────────────
 window.addEventListener('DOMContentLoaded', () => {
