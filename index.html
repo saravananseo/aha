@@ -3152,6 +3152,26 @@ function renderGoldRateStrip() {
     <div class="g-rate-note">${note}</div></div>`;
 }
 
+
+// Share of portfolio and since-first-month change for gold.
+// Share: live gold value ÷ total assets, with the Portfolio's manual gold line swapped for the live value.
+// Since first month: change in the Portfolio gold line (first month with gold → latest month).
+function goldPortStats(liveValue) {
+  const ms = Object.keys(D.portfolio || {}).map(k => parseInt(k.replace('m', ''), 10)).filter(m => !isNaN(m)).sort((a, b) => a - b);
+  const docs = ms.map(m => ({ m, p: D.portfolio['m' + m] || {} }))
+                 .filter(x => ASSET_KEYS.reduce((s, k) => s + (x.p[k] || 0), 0) > 0);
+  if (!docs.length) return { share: null, since: null, sinceFrom: null, sinceVal: null };
+  const last = docs[docs.length - 1];
+  const withGold = docs.filter(x => (x.p.gold || 0) > 0);
+  const first = withGold[0] || null;
+  const lastTot = ASSET_KEYS.reduce((s, k) => s + (last.p[k] || 0), 0) - (last.p.gold || 0);
+  const share = (liveValue != null && liveValue > 0 && lastTot + liveValue > 0)
+    ? liveValue / (lastTot + liveValue) * 100 : null;
+  const since = (first && first.m !== last.m && (first.p.gold || 0) > 0)
+    ? ((last.p.gold || 0) - first.p.gold) / first.p.gold * 100 : null;
+  return { share, since, sinceFrom: first ? first.m : null, sinceVal: first ? first.p.gold : null };
+}
+
 function renderGold() {
   renderGoldRateStrip();
   const kp = document.getElementById('gold-kpis'), list = document.getElementById('gold-list');
@@ -3171,6 +3191,7 @@ function renderGold() {
   const up = T.ret != null && T.ret >= 0;
   const retCol = T.ret == null ? '#fcd34d' : up ? '#a7f3d0' : '#fca5a5';
   const r24 = goldRate24();
+  const PS = goldPortStats(T.value);
 
   kp.innerHTML = `
     <div style="position:relative;border-radius:20px;overflow:hidden;background:${bg};padding:20px 18px 16px;margin-bottom:10px;box-shadow:0 8px 32px rgba(0,0,0,.28);">
@@ -3199,6 +3220,20 @@ function renderGold() {
           <div style="font-size:10px;color:rgba(255,255,255,.5);margin-bottom:2px;">Total Return</div>
           <div style="font-size:16px;font-weight:800;color:${retCol};">${T.ret == null ? '—' : (up ? '▲ ' : '▼ ') + gMoney(Math.abs(T.ret))}</div>
           <div style="font-size:9px;color:rgba(255,255,255,.35);margin-top:1px;">${T.retPct == null ? '' : (up ? '+' : '−') + gPct(T.retPct) + ' on invested'}</div>
+        </div>
+      </div>
+      <div style="height:1px;background:rgba(255,255,255,.12);margin:14px 0;"></div>
+      <div style="display:flex;align-items:center;">
+        <div style="flex:1;">
+          <div style="font-size:10px;color:rgba(255,255,255,.5);margin-bottom:2px;">Share of portfolio</div>
+          <div style="font-size:16px;font-weight:800;color:#fff;">${PS.share == null ? '—' : PS.share.toFixed(1) + '%'}</div>
+          <div style="font-size:9px;color:rgba(255,255,255,.35);margin-top:1px;">live gold ÷ total assets</div>
+        </div>
+        <div style="width:1px;height:44px;background:rgba(255,255,255,.15);margin:0 10px;"></div>
+        <div style="flex:1;">
+          <div style="font-size:10px;color:rgba(255,255,255,.5);margin-bottom:2px;">Since ${PS.sinceFrom == null ? 'start' : MONTHS[PS.sinceFrom].slice(0, 3)}</div>
+          <div style="font-size:16px;font-weight:800;color:${PS.since == null ? 'rgba(255,255,255,.45)' : PS.since >= 0 ? '#a7f3d0' : '#fca5a5'};">${PS.since == null ? '—' : (PS.since >= 0 ? '▲ ' : '▼ ') + gPct(PS.since)}</div>
+          <div style="font-size:9px;color:rgba(255,255,255,.35);margin-top:1px;">${PS.since == null ? 'needs gold in an earlier month' : 'Portfolio gold line'}</div>
         </div>
       </div>
     </div>`;
